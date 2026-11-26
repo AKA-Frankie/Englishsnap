@@ -26,7 +26,9 @@ export default {
     if (url.pathname !== '/recognize' || request.method !== 'POST') {
       return reply(requestId, 'unavailable', 'bad-route', 404);
     }
-    const auth = request.headers.get('Authorization') || '';
+    const auth = process.env.DEEPSEEK_API_KEY
+      ? `Bearer ${process.env.DEEPSEEK_API_KEY.trim()}`
+      : request.headers.get('Authorization') || '';
     if (!/^Bearer\s+[A-Za-z0-9_-]{12,200}$/.test(auth)) {
       return reply(requestId, 'unavailable', 'missing-api-key', 401);
     }

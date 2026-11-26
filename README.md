@@ -1,14 +1,15 @@
 # Englisnap DeepSeek service on Render
 
-This service receives an iOS camera JPEG through App Inventor `Web.PostFile`, sends it to DeepSeek `deepseek-flash`, and returns a single vocabulary word. The API key is entered in the app on your device and forwarded over HTTPS. Do not put it in this repository or in `render.yaml`.
+This service receives an iOS camera JPEG through App Inventor `Web.PostFile`, sends it to DeepSeek `deepseek-flash`, and returns a single vocabulary word. For the shared classroom demo, set the key once as a Render environment variable. Do not put it in this repository or in `render.yaml`.
 
 1. Create a new private GitHub repository and upload the four files from this folder into the repository root.
 2. On Render, create **New > Web Service**, connect that repository, and select the **Free** instance. Render should detect `render.yaml`; otherwise use **Build Command** `npm install` and **Start Command** `npm start`.
 3. When deployment succeeds, verify `https://YOUR-SERVICE.onrender.com/health` says `ok`.
-4. Import `Englisnap_iPhone13Pro_DeepSeek_iOS.aia` into MIT App Inventor as a new project. In Recognition, enter `https://YOUR-SERVICE.onrender.com/recognize` into the service URL field and enter your DeepSeek API key into the masked field. Tap **Save & identify**.
-5. Take a photo of a single object, for example a laptop. The app should suggest `laptop` and enable **Explore this word**. A service that has been idle may take about one minute to wake up on Render's Free plan.
+4. In the Render service dashboard, open **Environment**, add the secret variable `DEEPSEEK_API_KEY` with your DeepSeek key as its value, and save/redeploy the service. Keep this value out of screenshots and chat.
+5. Import `Englisnap_iPhone13Pro_DeepSeek_shared_demo.aia` into MIT App Inventor as a new project. Its service URL is already set to `https://englisnap-deepseek.onrender.com/recognize`; users do not enter a key or URL.
+6. Take a photo of a single object, for example a laptop. The app should suggest `laptop` and enable **Explore this word**. A service that has been idle may take about one minute to wake up on Render's Free plan.
 
-The service does not write photos to disk. Photos are transmitted to your Render service and to DeepSeek for recognition. Avoid publishing the app with your own key saved on a shared device. The app's TinyDB stores the key on that device, so clear the app data before lending or distributing it.
+The service does not write photos to disk. Photos are transmitted to your Render service and to DeepSeek for recognition. Anyone with the public service URL can send a photo and use your paid DeepSeek quota, so only use this configuration for a short classroom demo or add access control before wider release.
 
 ## Local smoke test
 
