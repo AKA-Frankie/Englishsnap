@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: englisnap-deepseek
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
