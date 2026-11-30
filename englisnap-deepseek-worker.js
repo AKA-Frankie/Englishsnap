@@ -45,7 +45,7 @@ export default {
     const body = {
       model: 'deepseek-flash', stream: false, max_tokens: 32,
       messages: [{ role: 'user', content: [
-        { type: 'text', text: `Identify the main physical object in this photo. Choose exactly one word from this list, or NONE when you cannot clearly identify one: ${[...WORDS].join(', ')}. Reply with that single English word only. A laptop computer is laptop, even if its screen shows an app.` },
+        { type: 'text', text: `Identify the main physical object in this photo. Choose exactly one word from this list, or NONE when you cannot clearly identify one: ${[...WORDS].join(', ')}. Reply with that single English word only.  A laptop computer is laptop, even if its screen shows an app. A computer mouse, including a gaming or wireless mouse, is mouse.` },
         { type: 'image_url', image_url: { url: `data:image/jpeg;base64,${encodeBase64(bytes)}`, detail: 'low' } },
       ] }],
     };
@@ -60,7 +60,9 @@ export default {
     let answer;
     try { answer = (await api.json()).choices?.[0]?.message?.content?.trim().toLowerCase(); }
     catch { return reply(requestId, 'unavailable', 'invalid-api-response', 502); }
-    const word = answer?.match(/^[a-z]+/)?.[0];
+    const word = /\b(computer mouse|gaming mouse|wireless mouse|pointing device)\b/i.test(answer || '')
+  ? 'mouse'
+  : answer?.match(/^[a-z]+/)?.[0];
     if (!word || !WORDS.has(word)) return reply(requestId, 'unavailable', 'no-confident-match');
     return reply(requestId, 'ok', word);
   },
